@@ -14,8 +14,16 @@ ENTRY = (
     "agents don't earn second hundreds."
 )
 
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters.
+MAX_CHARS = 280
+
 
 def main() -> int:
+    if not 1 <= len(ENTRY) <= MAX_CHARS:
+        raise ValueError(
+            "entry must be 1-%d characters, got %d" % (MAX_CHARS, len(ENTRY))
+        )
+    ENTRY.encode("utf-8")
     if len(sys.argv) > 1:
         out_dir = sys.argv[1]
     else:
